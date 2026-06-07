@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="title desc">
+  <title id="title">Action 2 UML: Click OCR box and generate learning card</title>
+  <desc id="desc">Sequence diagram for clicking an OCR box, sending its text to OpenAI API, and rendering a Chinese learning card.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#202124"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 30px Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #4b5563; }
+      .participant { fill: #ffffff; stroke: #111827; stroke-width: 2; rx: 10; }
+      .participantText { font: 700 17px Arial, sans-serif; fill: #111827; text-anchor: middle; }
+      .lifeline { stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 8 8; }
+      .activation { fill: #dcfce7; stroke: #15803d; stroke-width: 2; rx: 6; }
+      .activationBlue { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2; rx: 6; }
+      .message { stroke: #202124; stroke-width: 2.4; marker-end: url(#arrow); }
+      .return { stroke: #475569; stroke-width: 2.2; stroke-dasharray: 8 6; marker-end: url(#arrow); }
+      .label { font: 15px Arial, sans-serif; fill: #111827; }
+      .small { font: 13px Arial, sans-serif; fill: #334155; }
+      .note { fill: #eef2ff; stroke: #4f46e5; stroke-width: 2; rx: 10; }
+      .noteText { font: 15px Arial, sans-serif; fill: #312e81; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1400" height="880"/>
+  <text class="title" x="70" y="58">Action 2: Click OCR box -> OpenAI API -> learning card</text>
+  <text class="subtitle" x="70" y="86">Пользователь выбирает найденный текст, backend генерирует учебную карточку через LLM.</text>
+
+  <rect class="participant" x="70" y="125" width="180" height="58"/>
+  <text class="participantText" x="160" y="160">User</text>
+
+  <rect class="participant" x="330" y="125" width="210" height="58"/>
+  <text class="participantText" x="435" y="160">React Frontend</text>
+
+  <rect class="participant" x="620" y="125" width="210" height="58"/>
+  <text class="participantText" x="725" y="160">FastAPI Backend</text>
+
+  <rect class="participant" x="910" y="125" width="210" height="58"/>
+  <text class="participantText" x="1015" y="160">OpenAI API</text>
+
+  <rect class="participant" x="1200" y="125" width="180" height="58"/>
+  <text class="participantText" x="1290" y="160">OCR Cache</text>
+
+  <line class="lifeline" x1="160" y1="183" x2="160" y2="800"/>
+  <line class="lifeline" x1="435" y1="183" x2="435" y2="800"/>
+  <line class="lifeline" x1="725" y1="183" x2="725" y2="800"/>
+  <line class="lifeline" x1="1015" y1="183" x2="1015" y2="800"/>
+  <line class="lifeline" x1="1290" y1="183" x2="1290" y2="800"/>
+
+  <rect class="activationBlue" x="422" y="230" width="26" height="510"/>
+  <rect class="activation" x="712" y="300" width="26" height="470"/>
+  <rect class="activation" x="1002" y="500" width="26" height="95"/>
+
+  <line class="message" x1="160" y1="245" x2="422" y2="245"/>
+  <text class="label" x="190" y="232">1. Кликает по OCR-боксу</text>
+
+  <line class="message" x1="448" y1="315" x2="712" y2="315"/>
+  <text class="label" x="470" y="302">2. POST /api/cards { image_id, box_id }</text>
+
+  <line class="message" x1="738" y1="375" x2="1290" y2="375"/>
+  <text class="label" x="785" y="362">3. Достает OCRResult по image_id</text>
+
+  <line class="return" x1="1290" y1="425" x2="738" y2="425"/>
+  <text class="small" x="820" y="410">box.text = "美伦大楼"</text>
+
+  <path class="message" d="M738 465 C825 465, 825 540, 738 540"/>
+  <text class="label" x="760" y="493">4. Собирает prompt</text>
+  <text class="small" x="760" y="516">target_language = ru, strict JSON schema</text>
+
+  <line class="message" x1="738" y1="520" x2="1002" y2="520"/>
+  <text class="label" x="775" y="506">5. Generate study card</text>
+
+  <line class="return" x1="1002" y1="590" x2="738" y2="590"/>
+  <text class="label" x="770" y="576">6. JSON карточки</text>
+
+  <path class="message" d="M738 625 C825 625, 825 690, 738 690"/>
+  <text class="label" x="760" y="652">7. Валидирует и нормализует ответ</text>
+  <text class="small" x="760" y="674">title, pinyin, translation, characters, examples</text>
+
+  <line class="return" x1="712" y1="730" x2="448" y2="730"/>
+  <text class="label" x="468" y="716">8. 200 StudyCard</text>
+
+  <line class="message" x1="422" y1="770" x2="160" y2="770"/>
+  <text class="label" x="188" y="756">9. Показывает карточку рядом с фото</text>
+
+  <rect class="note" x="565" y="735" width="570" height="82"/>
+  <text class="noteText" x="590" y="766">Карточку можно кэшировать по image_id + box_id + source_text.</text>
+  <text class="noteText" x="590" y="793">Повторный клик мгновенно открывает уже готовый результат.</text>
+</svg>

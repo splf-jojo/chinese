@@ -1,0 +1,130 @@
+(.venv) PS C:\work\chinese_trash\backend> uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+INFO:     Will watch for changes in these directories: ['C:\\work\\chinese_trash\\backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [27664] using WatchFiles
+2026-06-07 17:49:00,485 INFO [app.main] settings.loaded dotenv_path=C:\work\chinese_trash\backend\.env openai_key=set len=164 sha256=aff107bbe4 openai_model=gpt-5.4-nano use_paddleocr=True database_configured=True clip_model=ViT-B-32 clip_pretrained=laion2b_s34b_b79k clip_device=cpu
+INFO:     Started server process [10580]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+2026-06-07 17:49:17,535 INFO [app.main] request.start id=b85ba8a5 method=POST path=/api/images/search client=127.0.0.1
+2026-06-07 17:49:17,544 INFO [app.main] image.search.start filename=01_uploaded_photo.png content_type=image/png
+2026-06-07 17:49:17,596 INFO [app.main] image.search.upload_validated filename=01_uploaded_photo.png bytes=1263767 image_width=1256 image_height=751
+2026-06-07 17:49:17,749 ERROR [app.main] image.search.failed filename=01_uploaded_photo.png
+Traceback (most recent call last):
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 914, in __connect
+    )._exec_w_sync_on_first_run(self.dbapi_connection, self)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\event\attr.py", line 502, in _exec_w_sync_on_first_run
+    self(*args, **kw)
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\event\attr.py", line 516, in __call__
+    fn(*args, **kw)
+  File "C:\work\chinese_trash\backend\app\database.py", line 29, in connect
+    register_vector(dbapi_connection)
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\pgvector\psycopg\register.py", line 10, in register_vector
+    register_vector_info(context, info)
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\pgvector\psycopg\vector.py", line 45, in register_vector_info
+    raise psycopg.ProgrammingError('vector type not found in the database')
+psycopg.ProgrammingError: vector type not found in the database
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\work\chinese_trash\backend\app\main.py", line 150, in search_similar_images
+    await asyncio.to_thread(image_repository.ensure_ready)
+  File "C:\Users\adven\AppData\Local\Programs\Python\Python312\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adven\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\app\image_repository.py", line 22, in ensure_ready
+    ensure_schema()
+  File "C:\work\chinese_trash\backend\app\database.py", line 39, in ensure_schema
+    with engine.begin() as connection:
+         ^^^^^^^^^^^^^^
+  File "C:\Users\adven\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3259, in begin
+    with self.connect() as conn:
+         ^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 914, in __connect
+    )._exec_w_sync_on_first_run(self.dbapi_connection, self)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\event\attr.py", line 502, in _exec_w_sync_on_first_run
+    self(*args, **kw)
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\sqlalchemy\event\attr.py", line 516, in __call__
+    fn(*args, **kw)
+  File "C:\work\chinese_trash\backend\app\database.py", line 29, in connect
+    register_vector(dbapi_connection)
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\pgvector\psycopg\register.py", line 10, in register_vector
+    register_vector_info(context, info)
+  File "C:\work\chinese_trash\backend\.venv\Lib\site-packages\pgvector\psycopg\vector.py", line 45, in register_vector_info
+    raise psycopg.ProgrammingError('vector type not found in the database')
+sqlalchemy.exc.ProgrammingError: (psycopg.ProgrammingError) vector type not found in the database
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-06-07 17:49:17,757 INFO [app.main] request.finish id=b85ba8a5 method=POST path=/api/images/search status=503 duration_ms=222.6
+INFO:     127.0.0.1:54641 - "POST /api/images/search HTTP/1.1" 503 Service Unavailable

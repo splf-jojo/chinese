@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="title desc">
+  <title id="title">Action 1 UML: Upload photo, OCR, boxes overlay</title>
+  <desc id="desc">Sequence diagram for uploading a photo, running OCR on backend, and rendering text boxes on frontend.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#202124"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 30px Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #4b5563; }
+      .participant { fill: #ffffff; stroke: #111827; stroke-width: 2; rx: 10; }
+      .participantText { font: 700 17px Arial, sans-serif; fill: #111827; text-anchor: middle; }
+      .lifeline { stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 8 8; }
+      .activation { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2; rx: 6; }
+      .message { stroke: #202124; stroke-width: 2.4; marker-end: url(#arrow); }
+      .return { stroke: #475569; stroke-width: 2.2; stroke-dasharray: 8 6; marker-end: url(#arrow); }
+      .label { font: 15px Arial, sans-serif; fill: #111827; }
+      .small { font: 13px Arial, sans-serif; fill: #334155; }
+      .note { fill: #fff7ed; stroke: #f97316; stroke-width: 2; rx: 10; }
+      .noteText { font: 15px Arial, sans-serif; fill: #7c2d12; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1400" height="880"/>
+  <text class="title" x="70" y="58">Action 1: Upload photo -> OCR -> boxes overlay</text>
+  <text class="subtitle" x="70" y="86">Пользователь загружает фото, backend распознает китайский текст и возвращает координаты боксов.</text>
+
+  <rect class="participant" x="70" y="125" width="180" height="58"/>
+  <text class="participantText" x="160" y="160">User</text>
+
+  <rect class="participant" x="330" y="125" width="210" height="58"/>
+  <text class="participantText" x="435" y="160">React Frontend</text>
+
+  <rect class="participant" x="620" y="125" width="210" height="58"/>
+  <text class="participantText" x="725" y="160">FastAPI Backend</text>
+
+  <rect class="participant" x="910" y="125" width="180" height="58"/>
+  <text class="participantText" x="1000" y="160">OCR Engine</text>
+
+  <rect class="participant" x="1170" y="125" width="210" height="58"/>
+  <text class="participantText" x="1275" y="160">Temp Storage</text>
+
+  <line class="lifeline" x1="160" y1="183" x2="160" y2="800"/>
+  <line class="lifeline" x1="435" y1="183" x2="435" y2="800"/>
+  <line class="lifeline" x1="725" y1="183" x2="725" y2="800"/>
+  <line class="lifeline" x1="1000" y1="183" x2="1000" y2="800"/>
+  <line class="lifeline" x1="1275" y1="183" x2="1275" y2="800"/>
+
+  <rect class="activation" x="422" y="230" width="26" height="438"/>
+  <rect class="activation" x="712" y="292" width="26" height="392"/>
+  <rect class="activation" x="987" y="420" width="26" height="96"/>
+
+  <line class="message" x1="160" y1="245" x2="422" y2="245"/>
+  <text class="label" x="195" y="232">1. Выбирает фото в UI</text>
+
+  <line class="message" x1="448" y1="305" x2="712" y2="305"/>
+  <text class="label" x="470" y="292">2. POST /api/ocr multipart image</text>
+
+  <line class="message" x1="738" y1="365" x2="1275" y2="365"/>
+  <text class="label" x="790" y="352">3. Сохраняет файл и создает image_id</text>
+
+  <line class="return" x1="1275" y1="405" x2="738" y2="405"/>
+  <text class="small" x="860" y="392">image_id + path</text>
+
+  <line class="message" x1="738" y1="445" x2="987" y2="445"/>
+  <text class="label" x="770" y="432">4. detect + recognize Chinese text</text>
+
+  <line class="return" x1="987" y1="505" x2="738" y2="505"/>
+  <text class="small" x="778" y="492">text, polygon, confidence</text>
+
+  <path class="message" d="M738 555 C810 555, 810 615, 738 615"/>
+  <text class="label" x="760" y="579">5. Нормализует координаты</text>
+  <text class="small" x="760" y="601">bbox: x, y, width, height от 0 до 1</text>
+
+  <line class="return" x1="712" y1="660" x2="448" y2="660"/>
+  <text class="label" x="470" y="646">6. 200 { image_id, boxes[] }</text>
+
+  <line class="message" x1="422" y1="710" x2="160" y2="710"/>
+  <text class="label" x="205" y="696">7. Фото + кликабельные OCR-боксы</text>
+
+  <rect class="note" x="585" y="735" width="560" height="82"/>
+  <text class="noteText" x="610" y="766">Frontend рисует overlay в координатах контейнера изображения.</text>
+  <text class="noteText" x="610" y="793">Нормализованные bbox защищают от ошибок при responsive resize.</text>
+</svg>
