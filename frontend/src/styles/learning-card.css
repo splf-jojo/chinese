@@ -1,0 +1,84 @@
+.learning-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.source-text {
+  color: #ff8a5d;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  word-break: keep-all;
+}
+
+.card-heading h1 {
+  margin: 0;
+  color: #f3f4f4;
+  font-size: 28px;
+  line-height: 1.14;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.card-heading p,
+.explanation,
+.example p {
+  margin: 0;
+  color: #d9ddde;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.character-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #eef1f1;
+  background: #252321;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.character-table th,
+.character-table td {
+  padding: 11px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.character-table th {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  background: #302e2b;
+}
+
+.character-table td:first-child {
+  width: 82px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.character-table td:nth-child(2) {
+  width: 90px;
+  font-weight: 700;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}

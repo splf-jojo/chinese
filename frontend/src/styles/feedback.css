@@ -1,0 +1,15 @@
+.error-bar {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #8d1e12;
+  color: #ffffff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}

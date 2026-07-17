@@ -42,6 +42,24 @@ export type ImageSearchResponse = {
   matches: ImageMatch[];
 };
 
+export type GalleryImage = {
+  image_id: string;
+  image_url: string;
+  filename?: string | null;
+  image_width: number;
+  image_height: number;
+  created_at: string;
+};
+
+export type ImageListResponse = {
+  images: GalleryImage[];
+  limit: number;
+  offset: number;
+  has_more: boolean;
+};
+
+export type AppView = "workspace" | "gallery";
+
 export type CharacterItem = {
   hanzi: string;
   pinyin: string;

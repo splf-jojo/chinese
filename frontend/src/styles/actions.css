@@ -1,0 +1,33 @@
+.save-upload-button {
+  min-height: 42px;
+  margin-top: auto;
+  border: 0;
+  border-radius: 8px;
+  background: #0c766a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    transform 140ms ease,
+    opacity 140ms ease;
+}
+
+.save-upload-button:hover {
+  background: #0a635a;
+}
+
+.save-upload-button:active {
+  transform: translateY(1px);
+}
+
+.save-upload-button:disabled {
+  cursor: default;
+  opacity: 0.72;
+  transform: none;
+}

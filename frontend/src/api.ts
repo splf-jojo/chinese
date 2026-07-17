@@ -1,4 +1,4 @@
-import type { ImageSearchResponse, LearningCard, SavedImageResponse } from "./types";
+import type { ImageListResponse, ImageSearchResponse, LearningCard, SavedImageResponse } from "./types";
 
 const API_URL = (import.meta.env.VITE_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 
@@ -32,6 +32,16 @@ export async function searchSimilarImages(image: File): Promise<ImageSearchRespo
 
 export async function getSavedImage(imageId: string): Promise<SavedImageResponse> {
   const response = await fetch(`${API_URL}/api/images/${imageId}`);
+
+  if (!response.ok) {
+    throw new Error(await parseError(response));
+  }
+
+  return response.json();
+}
+
+export async function listImages(offset = 0, limit = 10): Promise<ImageListResponse> {
+  const response = await fetch(`${API_URL}/api/images?offset=${offset}&limit=${limit}`);
 
   if (!response.ok) {
     throw new Error(await parseError(response));

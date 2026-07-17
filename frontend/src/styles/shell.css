@@ -1,0 +1,83 @@
+.app-shell {
+  --stage-block-padding: 36px;
+  --left-sidebar-width: 92px;
+  height: 100vh;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--left-sidebar-width) minmax(0, 1fr);
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 32%),
+    #171615;
+}
+
+.left-sidebar {
+  height: 100vh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px 10px;
+  overflow: hidden;
+  background: #11100f;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nav-button {
+  min-height: 68px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: transparent;
+  color: #f6f7f8;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.nav-button:hover,
+.nav-button.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.nav-button:active {
+  transform: translateY(1px);
+}
+
+.content-shell {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.workspace.with-right-panel {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+}
+
+.stage {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
