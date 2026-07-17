@@ -14,3 +14,4 @@ frontend/dist/
 .ruff_cache/
 
 .env
+backend/logs.txt
