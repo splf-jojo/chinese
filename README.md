@@ -142,6 +142,37 @@ image=<file>
 
 Возвращает сохранённое фото как `OCRResponse` плюс `image_url`, `filename`, `content_type`. OCR повторно не вызывается.
 
+### `GET /api/images`
+
+Возвращает последние сохранённые фото для галереи.
+
+Query params:
+
+```text
+limit=10
+offset=0
+```
+
+Ответ:
+
+```json
+{
+  "images": [
+    {
+      "image_id": "8a690c5b-2ae7-4c40-a913-9309b631b886",
+      "image_url": "/api/images/8a690c5b-2ae7-4c40-a913-9309b631b886/content",
+      "filename": "street.png",
+      "image_width": 1256,
+      "image_height": 751,
+      "created_at": "2026-06-08T12:00:00Z"
+    }
+  ],
+  "limit": 10,
+  "offset": 0,
+  "has_more": false
+}
+```
+
 ### `GET /api/images/{image_id}/content`
 
 Возвращает байты фото из PostgreSQL.
