@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -45,6 +46,22 @@ class ImageSearchResponse(BaseModel):
     image_width: int = Field(..., gt=0)
     image_height: int = Field(..., gt=0)
     matches: list[ImageMatch]
+
+
+class GalleryImage(BaseModel):
+    image_id: str
+    image_url: str
+    filename: str | None = None
+    image_width: int = Field(..., gt=0)
+    image_height: int = Field(..., gt=0)
+    created_at: datetime
+
+
+class ImageListResponse(BaseModel):
+    images: list[GalleryImage]
+    limit: int = Field(..., gt=0)
+    offset: int = Field(..., ge=0)
+    has_more: bool
 
 
 class CardRequest(BaseModel):
